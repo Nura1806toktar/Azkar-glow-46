@@ -1,0 +1,300 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Islamic Azkar App Design System - All colors MUST be HSL */
+
+@layer base {
+  :root {
+    /* Islamic Color Palette */
+    --background: 210 20% 98%;
+    --foreground: 210 40% 8%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 40% 8%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 40% 8%;
+
+    /* Islamic Green Primary */
+    --primary: 142 76% 36%;
+    --primary-foreground: 0 0% 98%;
+    --primary-glow: 142 60% 55%;
+
+    /* Gold Accent */
+    --secondary: 45 93% 47%;
+    --secondary-foreground: 45 20% 15%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 150 40% 92%;
+    --accent-foreground: 142 76% 36%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 142 76% 36%;
+
+    /* Islamic Theme Colors */
+    --islamic-green: 142 76% 36%;
+    --islamic-gold: 45 93% 47%;
+    --peaceful-blue: 210 100% 95%;
+    --soft-cream: 45 30% 96%;
+    --dawn-pink: 15 100% 94%;
+    
+    /* Paper-like Colors */
+    --paper-cream: 45 25% 94%;
+    --paper-vintage: 40 20% 92%;
+    --paper-warm: 35 15% 96%;
+    --paper-text: 40 20% 25%;
+
+    /* Gradients */
+    --gradient-dawn: linear-gradient(135deg, hsl(15 100% 94%), hsl(45 60% 92%));
+    --gradient-peaceful: linear-gradient(135deg, hsl(210 100% 95%), hsl(150 40% 92%));
+    --gradient-islamic: linear-gradient(135deg, hsl(142 76% 36%), hsl(142 60% 55%));
+    --gradient-gold: linear-gradient(135deg, hsl(45 93% 47%), hsl(45 80% 60%));
+
+    /* Shadows */
+    --shadow-peaceful: 0 8px 32px -8px hsl(142 76% 36% / 0.12);
+    --shadow-card: 0 4px 20px -4px hsl(210 40% 8% / 0.08);
+    --shadow-glow: 0 0 40px hsl(142 60% 55% / 0.2);
+
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .font-arabic {
+    font-family: 'Amiri', serif;
+    font-feature-settings: "liga" 1, "dlig" 1, "hist" 1;
+  }
+}
+
+@layer components {
+  /* Islamic Button Variants */
+  .btn-islamic {
+    @apply bg-gradient-to-r from-green-600 to-green-700 text-white font-medium px-6 py-4 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105;
+    background: var(--gradient-islamic);
+    box-shadow: var(--shadow-peaceful);
+  }
+
+  .btn-gold {
+    @apply text-amber-900 font-medium px-6 py-4 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105;
+    background: var(--gradient-gold);
+    box-shadow: var(--shadow-card); 
+  }
+
+  /* Islamic Cards */
+  .card-islamic {
+    @apply bg-white rounded-2xl p-6 shadow-lg border border-green-100/50;
+    box-shadow: var(--shadow-card);
+    transition: var(--transition-smooth);
+  }
+
+  .card-islamic:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-peaceful);
+  }
+
+  /* Peaceful Backgrounds */
+  .bg-dawn {
+    background: var(--gradient-dawn);
+  }
+
+  .bg-peaceful {
+    background: var(--gradient-peaceful);
+  }
+
+  .bg-paper-cream {
+    background-color: hsl(var(--paper-cream));
+  }
+
+  .bg-paper-vintage {
+    background-color: hsl(var(--paper-vintage));
+  }
+
+  .bg-paper-warm {
+    background-color: hsl(var(--paper-warm));
+  }
+
+  .bg-islamic-pattern {
+    background: var(--gradient-islamic);
+    position: relative;
+  }
+
+  .bg-islamic-pattern::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: radial-gradient(circle at 20px 20px, hsl(142 60% 55% / 0.1) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* Text Styling */
+  .text-arabic {
+    @apply font-arabic leading-loose text-right;
+    line-height: 2.2;
+    font-size: 1.125rem;
+  }
+
+  .text-arabic-large {
+    @apply font-arabic leading-loose text-right text-xl;
+    line-height: 2.4;
+  }
+
+  /* Toggle Animations */
+  .toggle-enter {
+    animation: slideDown 0.3s ease-out;
+  }
+
+  .toggle-exit {
+    animation: slideUp 0.3s ease-out;
+  }
+
+  /* Swipe Indicators */
+  .swipe-indicator {
+    @apply absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2;
+  }
+
+  .swipe-dot {
+    @apply w-2 h-2 rounded-full bg-gray-300 transition-colors duration-300;
+  }
+
+  .swipe-dot.active {
+    @apply bg-green-600;
+    background-color: hsl(var(--islamic-green));
+  }
+}
+
+@layer utilities {
+  .touch-pan-x {
+    touch-action: pan-x;
+  }
+
+  .shadow-islamic {
+    box-shadow: var(--shadow-peaceful);
+  }
+
+  .shadow-card-soft {
+    box-shadow: var(--shadow-card);
+  }
+
+  .transition-islamic {
+    transition: var(--transition-smooth);
+  }
+
+  .transition-spring {
+    transition: var(--transition-spring);
+  }
+}
+
+/* Keyframes */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    max-height: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    max-height: 500px;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 1;
+    max-height: 500px;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    max-height: 0;
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes gentleGlow {
+  0%, 100% {
+    box-shadow: var(--shadow-card);
+  }
+  50% {
+    box-shadow: var(--shadow-glow);
+  }
+}
